@@ -1,0 +1,699 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f8f9fa;
+  --foreground: #1e1e1e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #f8f9fa;
+    --foreground: #1e1e1e;
+  }
+}
+
+@font-face {
+  font-family: 'Poppins-Light';
+  src: url('./fonts/Poppins-Light.ttf');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('./fonts/Poppins-Regular.ttf');
+}
+
+@font-face {
+  font-family: 'Poppins-SemiBold';
+  src: url('./fonts/Poppins-SemiBold.ttf');
+}
+
+@font-face {
+  font-family: 'Poppins-Bold';
+  src: url('./fonts/Poppins-Bold.ttf');
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  :root {
+    /* --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%; */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    /* --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%; */
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 82% 52%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: '#265329';
+    --radius: 0.5rem;
+    --chart-1: oklch(0.646 0.222 41.116);
+    --chart-2: #275228;
+    --chart-3: oklch(0.398 0.07 227.392);
+    --chart-4: oklch(0.828 0.189 84.429);
+    --chart-5: oklch(0.769 0.188 70.08);
+  }
+  .dark {
+    /* --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%; */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    /* --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%; */
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 82% 52%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: '#265329';
+    --radius: 0.5rem;
+    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-2: #275228;
+    --chart-3: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.627 0.265 303.9);
+    --chart-5: oklch(0.645 0.246 16.439);
+  }
+}
+
+/* @layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+} */
+
+h1 {
+  font-family: 'Poppins-Bold', Arial, Helvetica, sans-serif;
+  @apply font-bold text-4xl;
+}
+
+h2 {
+  font-family: 'Poppins-Bold', Arial, Helvetica, sans-serif;
+  @apply font-bold text-2xl;
+}
+
+h3 {
+  font-family: 'Poppins-Bold', Arial, Helvetica, sans-serif;
+  @apply font-semibold text-xl;
+}
+
+h4 {
+  font-family: 'Poppins-Bold', Arial, Helvetica, sans-serif;
+  @apply font-semibold text-lg;
+}
+
+h5 {
+  font-family: 'Poppins-Bold', Arial, Helvetica, sans-serif;
+  @apply font-semibold text-base;
+}
+
+h6 {
+  font-family: 'Poppins-Bold', Arial, Helvetica, sans-serif;
+  @apply font-semibold text-sm;
+}
+
+a.contact {
+  @apply text-highlight-3;
+}
+
+p.secondary {
+  @apply text-sm text-secondary;
+}
+
+p.subtext {
+  @apply body-regular text-gray-500;
+}
+
+button {
+  @apply uppercase py-2 px-4 rounded;
+}
+
+button.primary {
+  @apply bg-primary text-white;
+}
+
+button.outline {
+  @apply border-primary bg-background text-primary;
+}
+
+.confirm-button {
+  @apply capitalize rounded-xl h6-bold;
+}
+
+div.toast-message > div {
+  @apply justify-start;
+}
+
+.box {
+  @apply shadow-md rounded-lg;
+}
+
+.pharmacy-list-grid {
+  @apply grid grid-cols-3 gap-3 place-items-center auto-cols-auto w-full;
+}
+
+.service-list-grid {
+  @apply grid grid-cols-5 gap-3 place-items-center auto-cols-auto w-full;
+}
+
+.service-tab-list {
+  @apply flex flex-row justify-center gap-2 py-10 mb-4 w-full bg-white rounded-none;
+}
+
+.search-list-grid {
+  @apply grid grid-cols-2 gap-3;
+}
+
+.fullscreen-form {
+  @apply flex flex-col gap-3 w-full;
+}
+
+.fullscreen-form-box {
+  @apply flex flex-col w-full p-5 bg-card rounded-lg justify-start items-start gap-6;
+}
+
+/* Typography classes start */
+
+.font-poppins-light {
+  font-family: 'Poppins-Light', Arial, Helvetica, sans-serif;
+}
+
+.font-poppins {
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+}
+
+.font-poppins-semibold {
+  font-family: 'Poppins-SemiBold', Arial, Helvetica, sans-serif;
+}
+
+.font-poppins-bold {
+  font-family: 'Poppins-Bold', Arial, Helvetica, sans-serif;
+}
+
+.h1-size {
+  @apply text-4xl;
+}
+.h1-bold {
+  @apply font-poppins-bold h1-size;
+}
+.h1-semibold {
+  @apply font-poppins-semibold h1-size;
+}
+.h1-regular {
+  @apply font-poppins h1-size;
+}
+
+.h2-size {
+  @apply text-[32px] leading-[44.8px];
+}
+.h2-bold {
+  @apply font-poppins-bold h2-size;
+}
+.h2-regular {
+  @apply font-poppins h2-size;
+}
+
+.h3-size {
+  @apply text-2xl;
+}
+.h3-bold {
+  @apply font-poppins-bold h3-size;
+}
+.h3-regular {
+  @apply font-poppins h3-size;
+}
+
+.h4-size {
+  @apply text-xl;
+}
+.h4-bold {
+  @apply font-poppins-bold h4-size;
+}
+.h4-regular {
+  @apply font-poppins h4-size;
+}
+
+.h5-size {
+  @apply text-lg;
+}
+.h5-bold {
+  @apply font-poppins-bold h5-size;
+}
+.h5-semibold {
+  @apply font-poppins-semibold h5-size;
+}
+.h5-regular {
+  @apply font-poppins h5-size;
+}
+
+.h6-size {
+  @apply text-base;
+}
+.h6-bold {
+  @apply font-poppins-bold h6-size;
+}
+.h6-semibold {
+  @apply font-poppins-semibold h6-size;
+}
+.h6-regular {
+  @apply font-poppins h6-size;
+}
+
+.body-size {
+  @apply text-sm;
+}
+.body-bold {
+  @apply font-poppins-bold body-size;
+}
+.body-semibold {
+  @apply font-poppins-semibold body-size;
+}
+.body-regular {
+  @apply font-poppins body-size;
+}
+
+.bodysub-size {
+  @apply text-xs;
+}
+.bodysub-bold {
+  @apply font-poppins-bold bodysub-size;
+}
+.bodysub-semibold {
+  @apply font-poppins-semibold bodysub-size;
+}
+.bodysub-regular {
+  @apply font-poppins bodysub-size;
+}
+
+.card-sub {
+  @apply font-poppins text-xs;
+}
+
+.caption-size {
+  @apply text-[10px] leading-[12px];
+}
+.caption-light {
+  @apply font-poppins-light caption-size;
+}
+.caption-regular {
+  @apply font-poppins caption-size;
+}
+.caption-semibold {
+  @apply font-poppins-semibold caption-size;
+}
+
+/* Typography classes end */
+
+.rdp-vhidden {
+  @apply sr-only;
+}
+
+.custom-select {
+  @apply border-none appearance-none bg-transparent pr-0;
+}
+
+.country-code-select svg {
+  @apply hidden;
+}
+
+.disabled-select {
+  @apply !cursor-default !opacity-100;
+}
+
+.stepper-bar {
+  @apply mb-5;
+}
+
+.user-menu-item {
+  @apply flex justify-between items-center p-0 px-3 h-[43px] cursor-pointer;
+}
+
+.user-menu-top {
+  @apply flex items-center gap-2 p-0;
+}
+
+.dialog-btn {
+  @apply flex-1 font-poppins-bold normal-case rounded-xl;
+}
+
+h2.page-title {
+  @apply font-poppins-bold text-black p-2.5;
+}
+
+h3.content-title {
+  @apply h3-bold text-textPrimary;
+}
+
+p.disabled-text {
+  @apply body-regular text-gray-500;
+}
+
+.appointment-btn {
+  @apply normal-case rounded-xl font-poppins-bold text-xs h-[30px] px-6 py-2;
+}
+
+.table-label {
+  @apply text-sm text-[#222222];
+}
+
+.hmo-ul {
+  @apply list-disc pl-5 m-0;
+}
+.hmo-ul > li {
+  @apply p-0.5;
+}
+
+.custom-toggle-item {
+  @apply rounded-2xl px-4 py-2 w-auto h-[33px] normal-case body-semibold text-grey-500 bg-gray-100 data-[state=on]:!bg-[#EEF7EE] data-[state=on]:!text-primary;
+}
+
+.calendar-button {
+  @apply font-poppins-bold normal-case rounded-xl w-36;
+}
+
+.bold-end {
+  @apply h6-semibold justify-self-end;
+}
+
+.pharmacy-card-title {
+  @apply capitalize body-bold text-textPrimary;
+}
+
+.fit-button {
+  @apply p-0 w-fit h-fit;
+}
+
+.form-label {
+  @apply flex flex-row items-center gap-1.5;
+}
+
+.flex-row-reverse {
+  flex-direction: row-reverse;
+}
+
+.required {
+  &::after {
+    content: '*';
+    @apply text-error ml-2;
+  }
+}
+
+.active-circle {
+  border-radius: 50%;
+  padding: 3px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #265329;
+}
+
+.active-circle .icon-container {
+  display: block;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  background: #265329;
+}
+
+.inactive-circle {
+  border-radius: 50%;
+  padding: 3px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #c5c8d3;
+}
+
+.inactive-circle .icon-container {
+  display: block;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  background: #c5c8d3;
+}
+
+.letter-circle {
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+}
+
+.support-contact-label {
+  @apply px-4 py-2 border border-black !text-textPrimary;
+}
+
+.support-contact-value {
+  @apply px-4 py-2 border border-black text-highlight-3;
+}
+
+.calendar-row th {
+  color: var(--foreground);
+}
+/* For CalendarModal */
+tr.calendar-row > td:nth-child(1),
+tr.calendar-row > td:nth-child(7),
+.calendar-row th:first-child,
+.calendar-row th:last-child {
+  color: #f04438;
+}
+button[aria-label='Go to next month'],
+button[aria-label='Go to previous month'] {
+  color: var(--foreground);
+  opacity: 100%;
+}
+
+.calendar-row > td:nth-child(2),
+.calendar-row > td:nth-child(3),
+.calendar-row > td:nth-child(4),
+.calendar-row > td:nth-child(5),
+.calendar-row > td:nth-child(6) {
+  color: #275228;
+}
+
+.special-imaging-table {
+  @apply grid grid-cols-5 gap-0 w-full mx-auto text-center;
+}
+
+.faq-table-box {
+  @apply flex flex-col gap-3 p-2 border-b border-x border-greyIcon;
+}
+
+.faq-table-box > p:nth-child(1) {
+  @apply font-semibold p-0;
+}
+
+.faq-table-box * {
+  @apply pl-0.5;
+}
+
+.faq-list-ul {
+  @apply list-disc list-outside [&_ul]:list-[revert] px-7;
+}
+
+.faq-sublist {
+  @apply flex flex-col gap-1 pl-7 font-normal;
+}
+
+.faq-ul-sub-sublist {
+  @apply list-disc;
+}
+
+.faq-ul-checklist {
+  @apply flex flex-col gap-2 pt-2 pl-7;
+}
+
+.faq-flex-gap {
+  @apply flex flex-col gap-4;
+}
+
+.faq-flex-nogap {
+  @apply flex flex-col gap-0;
+}
+
+.faq-list-ol {
+  @apply list-decimal list-outside px-7;
+}
+
+.faq-sublist-ol {
+  @apply pl-7;
+}
+
+.faq-sublist-sub-ol {
+  @apply pl-7;
+}
+
+li {
+  text-transform: none;
+}
+
+.p-tab-space {
+  padding-left: 40px;
+}
+
+.content-container {
+  @apply max-w-[960px];
+}
+
+.transaction-details {
+  @apply grid grid-cols-2 w-full gap-3;
+}
+
+.card-header {
+  @apply font-semibold border-b border-b-stroke p-0 pb-2;
+}
+
+.card-content {
+  @apply flex flex-col p-4 gap-2;
+}
+
+.no-hover-card {
+  @apply hover:text-textPrimary hover:border-disabled cursor-default;
+}
+
+.cxi-details-label {
+  @apply text-xs font-bold text-textPrimary;
+}
+.cxi-details-label-sm {
+  @apply text-sm font-bold text-textPrimary;
+}
+/* Maintenance Page */
+.mtnc-main-container {
+  @apply flex flex-col items-center justify-center gap-1 bg-white w-1/2 rounded-2xl text-center p-24 sm:p-24 space-y-5;
+}
+
+.mtnc-text-link {
+  @apply text-primary font-semibold;
+}
+
+.mtnc-space-y-1 {
+  @apply flex flex-col space-y-1;
+}
+
+.mtnc-gap-1 {
+  @apply flex flex-col gap-1;
+}
+
+.mtnc-text-gray {
+  @apply text-textPrimary;
+}
+.scrollbar-always {
+  scrollbar-gutter: stable; /* Keeps space even if scrollbar isn't active */
+}
+
+.with-appointment-procedure-list {
+  @apply flex flex-row justify-between items-center w-full;
+}
+
+.truncate-text {
+  @apply truncate whitespace-nowrap overflow-hidden text-ellipsis min-w-0;
+}
+
+.button-card-button {
+  @apply capitalize bodysub-bold rounded-xl w-full;
+}
+
+.patient-column-container {
+  @apply flex flex-col gap-5 w-3/5;
+}
+
+.floor-header {
+  @apply h6-bold text-textTertiary pt-2 pb-1.5 border-b border-b-stroke;
+}
+
+.floor-card-container {
+  @apply grid grid-cols-2 gap-2 py-2;
+}
+
+.patient-list-filter-container {
+  @apply flex justify-start items-center gap-4;
+}
+
+.sort-patient-button-list-container {
+  @apply flex justify-end w-full py-2;
+}
+
+.sidebar-menu-options-container {
+  @apply flex flex-col gap-2.5;
+}
+
+.final-dx-med-cert-list-filter-container {
+  @apply flex justify-start items-center gap-4;
+}
+
+.revision-dx-section-bordered {
+  @apply flex flex-col py-2 border-t border-b-stroke w-full;
+}
+
+.revision-dx-label-tertiary {
+  @apply text-xs font-semibold text-textTertiary;
+}
+
+.revision-dx-body-subtle-tertiary {
+  @apply bodysub-regular text-textTertiary whitespace-normal break-words;
+}
+
+.status-chip {
+  @apply flex justify-center items-center rounded-xl w-24 h-5 text-xs;
+}
+
+.discharge-instructions-list-filter-container {
+  @apply flex justify-start items-center gap-4;
+}
+
+.medical-abstract-revoke-btn {
+  @apply bg-lightYellow capitalize text-textPrimary;
+}
+
+.medical-abstract-revoke-btn:hover:enabled {
+  @apply bg-lightYellow/90 !important;
+}
+
+.prc-phic-yellow {
+  color: #FFCE31 !important;
+}
+
+.prc-phic-orange {
+  color: #DC6803 !important;
+}
+
+.prc-phic-red {
+  color: #F04438 !important;
+}
+
+.dot-slider {
+  background-color: #275228 !important;
+}
+
+.newsfeed-card {
+  @apply w-full h-[80px] overflow-hidden flex items-center justify-center
+}
+
+.guidlines-steps {
+  @apply flex flex-col gap-2
+}
+
+.faq_border {
+  @apply border px-2 py-1;
+}

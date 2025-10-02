@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prod-uhsweb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prod-uhsweb
+  template:
+    metadata:
+      labels:
+        app: prod-uhsweb
+    spec:
+      containers:
+        - name: prod-uhsweb
+          image: chhacr.azurecr.io/prod-uhsweb:#{Build.BuildId}#
+          env:
+          - name: API_URL
+            value: https:\\api.chonghua.com.ph
+          ports:
+          - containerPort: 80
